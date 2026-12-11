@@ -20,6 +20,21 @@
 - 長音拼法：標準答案用雙母音（koohii），打字也接受 kōhii、kouhii 等寫法
 - 今日練習的題數不夠時，用已解鎖的單字題補滿
 - 統計：50 音表（顏色深淺＝認讀等級、右下小點＝書寫等級，點格子看認識卡與答題紀錄）、最常混淆的字組前 10 組（點一組開始 10 題的混淆專練）、近 30 天每日練習量
+- PWA：可以安裝到手機主畫面（Android Chrome 選單「加到主畫面／安裝應用程式」），開起來是全螢幕、不顯示網址列；第一次開啟後所有檔案都存在手機上，沒有網路也能練習
+
+## PWA 與更新
+
+- `manifest.webmanifest`：名稱、圖示（`icon-192.png`、`icon-512.png`、`icon-maskable-512.png`）、全螢幕顯示。
+- `sw.js`：Service Worker，安裝時把網站所有檔案（含 142 個筆順檔）預先快取，之後先讀快取。Google 字型第一次連網時存起來，之後離線也有。
+- **改了任何網站檔案（html、css、js、data、strokes、圖示）之後，commit 前要跑**：
+
+  ```bash
+  node tools/build-sw.mjs
+  ```
+
+  它會重寫 `sw.js` 的檔案清單和版本號（所有檔案內容的雜湊）。忘了跑的話邏輯測試會失敗提醒。
+- 手機拿到新版的時機：開啟 App 時背景下載新版，**下一次**開啟才會看到新版。
+- 本機開發（localhost／127.0.0.1）預設不註冊 Service Worker，免得看到舊快取；要在本機測離線，網址加 `?sw`（例如 `http://127.0.0.1:8000/?sw`）。
 
 ## 本機測試
 
@@ -57,7 +72,7 @@ node --test tests/logic.test.mjs
 
 ## 部署
 
-純靜態網站，沒有建置流程。推到 GitHub 後在 repo 的「Settings > Pages」選 `main` 分支、根目錄即可。
+純靜態網站，唯一的步驟是改完檔案跑 `node tools/build-sw.mjs` 更新離線快取清單。推到 GitHub 後在 repo 的「Settings > Pages」選 `main` 分支、根目錄即可。
 
 ## 資料
 

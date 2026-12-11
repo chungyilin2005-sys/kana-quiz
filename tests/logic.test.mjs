@@ -658,3 +658,21 @@ test('學習週報：週一到週日的題數、達標天數、新學的字、�
   assert.deepEqual(r.titles, ['hira10']);
   assert.equal(r.remembered, 1);
 });
+
+// ---------- PWA：sw.js 的快取清單要是最新的 ----------
+import { listAssets, buildVersion } from '../tools/build-sw.mjs';
+
+test('sw.js 預先快取清單與版本號是最新的（改了檔案要跑 node tools/build-sw.mjs）', () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const assets = listAssets();
+  const listed = [...sw.matchAll(/^  '([^']+)',$/gm)].map((m) => m[1]);
+  assert.deepEqual(listed, ['./', ...assets]);
+  assert.match(sw, new RegExp(`const VERSION = '${buildVersion(assets)}';`));
+});
+
+test('sw.js 快取了所有筆順檔', () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const k of ['あ', 'ア', 'ん', 'ン', 'が', 'パ']) {
+    assert.ok(sw.includes(`'${write.strokeFile(k)}'`), k);
+  }
+});

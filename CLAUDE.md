@@ -7,10 +7,12 @@
 - 階段一～四全部完成並上線：<https://chungyilin2005-sys.github.io/kana-quiz/>
 - 階段四（單字閱讀、長音 normalize、統計頁、混淆專練）等使用者手機實測回饋
 - 激勵制度（SPEC 沒有，使用者另外要求）：每日目標、連續天數＋休息卡、稱號、打卡日曆、學習週報，等使用者手機實測回饋
+- PWA（使用者另外要求）：manifest、圖示、`sw.js` 離線快取，可安裝到手機主畫面
 - repo：<https://github.com/chungyilin2005-sys/kana-quiz>，部署方式為 GitHub Pages（main 分支、根目錄）
 
 ## 工作流程
 
+- PWA：改了任何網站檔案後先跑 `node tools/build-sw.mjs`（重寫 `sw.js` 的預先快取清單與版本號；新增網站檔案或資料夾要加進 `tools/build-sw.mjs` 的 `ENTRIES`）。沒跑的話邏輯測試會失敗。本機 localhost／127.0.0.1 預設不註冊 SW，網址加 `?sw` 才註冊。內建瀏覽器（Claude 預覽窗格）不支援 Service Worker，要測離線用 Edge headless＋CDP。
 - 每個階段完成後：跑測試 → commit → push 到 `main` → 等 Pages 更新（約 1 分鐘，可用 `curl` 檢查線上檔案是否已是新版）。
 - commit 作者已在本 repo 的 git config 設為 GitHub noreply 地址；不要改成私人 Email（帳號開了 Email 隱私保護，push 會被擋）。
 - 本機預覽：`.claude/launch.json` 的 `kana-quiz`（`python -m http.server 8000`）。若 8000 已被別的 session 的 server 占用（同一個資料夾），preview 會說改用別的 port 但其實沒起來；直接開 `http://127.0.0.1:8000/`，和 `localhost:8000` 是不同 origin，localStorage 不會互相干擾。

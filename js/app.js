@@ -1762,3 +1762,15 @@ async function init() {
 }
 
 init();
+
+// ---------- PWA：註冊離線快取 ----------
+// 本機開發（localhost／127.0.0.1）預設不註冊，免得改了檔案還看到舊版；
+// 要在本機測離線，網址加 ?sw（例如 http://127.0.0.1:8000/?sw）。
+if ('serviceWorker' in navigator) {
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  if (!isLocal || new URLSearchParams(location.search).has('sw')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch((err) => console.error('Service Worker 註冊失敗', err));
+    });
+  }
+}
