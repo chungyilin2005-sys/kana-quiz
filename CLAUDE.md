@@ -7,7 +7,7 @@
 - 階段一～四全部完成並上線：<https://chungyilin2005-sys.github.io/kana-quiz/>
 - 階段四（單字閱讀、長音 normalize、統計頁、混淆專練）等使用者手機實測回饋
 - 激勵制度（SPEC 沒有，使用者另外要求）：每日目標、連續天數＋休息卡、稱號、打卡日曆、學習週報，等使用者手機實測回饋
-- PWA（使用者另外要求）：manifest、圖示、`sw.js` 離線快取，可安裝到手機主畫面
+- PWA（使用者另外要求）：manifest、圖示、`sw.js` 離線快取，可安裝到手機主畫面；首頁有「安裝到手機」卡片（`app.js` 的 `installCard`）：收到 `beforeinstallprompt` 才顯示按鈕，iPhone 改顯示「分享 → 加入主畫面」說明，用 App 開啟或按過「不用了」（`kanaQuiz:installDismissed`）就不顯示。本機測試可自己 `dispatchEvent` 假的 `beforeinstallprompt`
 - repo：<https://github.com/chungyilin2005-sys/kana-quiz>，部署方式為 GitHub Pages（main 分支、根目錄）
 
 ## 工作流程

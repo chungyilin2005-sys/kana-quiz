@@ -4,7 +4,7 @@
 // 手機下次開啟時背景下載新版，再下一次開啟就是新版。
 
 // ==== 以下由 tools/build-sw.mjs 產生，請勿手改 ====
-const VERSION = '7ec1352fd6';
+const VERSION = 'e57e974f96';
 const ASSETS = [
   './',
   'index.html',

@@ -225,6 +225,7 @@ function renderToday() {
       el('h1', {}, '50音練習帖'),
       el('p', { class: 'date' }, `${m}月${d}日（${weekday}）`),
     ),
+    installCard(),
     backupReminder(day),
     streakNotice(streak, day),
     todayCard(day, streak),
@@ -337,6 +338,73 @@ function streakNotice(info, day) {
     return el('p', { class: 'streak-note' }, `重新開始！最長紀錄 ${info.best} 天還在。`);
   }
   return null;
+}
+
+// ---------- 安裝到手機的提示（首頁） ----------
+// Android Chrome 等：瀏覽器送出 beforeinstallprompt（代表可以安裝）才顯示按鈕，按下去跳出安裝視窗。
+// iPhone／iPad：沒有安裝視窗可叫，改顯示「分享 → 加入主畫面」說明。
+// 已經用安裝好的 App 開啟、或按過「不用了」（記在 kanaQuiz:installDismissed）就不顯示。
+let installPrompt = null;
+const isStandalone = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent)
+  || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();   // 不用瀏覽器自己的小提示，改用首頁的卡片
+  installPrompt = e;
+  refreshInstallCard();
+});
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  refreshInstallCard();
+});
+
+// 事件可能在首頁畫好之後才來，所以首頁先放一個空位，之後再填
+function installCard() {
+  const slot = el('div', { id: 'install-slot' });
+  fillInstallCard(slot);
+  return slot;
+}
+
+function refreshInstallCard() {
+  const slot = document.getElementById('install-slot');
+  if (slot) fillInstallCard(slot);
+}
+
+function fillInstallCard(slot) {
+  slot.replaceChildren();
+  if (isStandalone() || store.load('installDismissed', false)) return;
+  if (!installPrompt && !isIOS) return;
+
+  const dismiss = el('button', {
+    class: 'btn',
+    onclick: () => { store.save('installDismissed', true); slot.replaceChildren(); },
+  }, '不用了');
+
+  if (installPrompt) {
+    slot.append(el('div', { class: 'notice' },
+      el('p', {}, '把 50 音練習帖裝到手機主畫面：像 App 一樣一點就開，沒網路也能練習。'),
+      el('div', { class: 'btn-row' },
+        el('button', {
+          class: 'btn btn-primary',
+          onclick: async () => {
+            const p = installPrompt;
+            if (!p) return;
+            installPrompt = null;
+            p.prompt();
+            const { outcome } = await p.userChoice;
+            if (outcome === 'accepted') slot.replaceChildren();
+          },
+        }, '安裝到手機'),
+        dismiss,
+      ),
+    ));
+  } else {
+    slot.append(el('div', { class: 'notice' },
+      el('p', {}, '把 50 音練習帖裝到主畫面：在 Safari 按下方的分享按鈕（方框加向上箭頭），選「加入主畫面」。注意：主畫面的 App 和 Safari 的進度是分開的，可以先到「設定」匯出進度，再到 App 裡匯入。'),
+      el('div', { class: 'btn-row' }, dismiss),
+    ));
+  }
 }
 
 // 每 7 天提醒一次備份：從最後一次匯出、上次提醒、第一次練習三者中最晚的那天算起
