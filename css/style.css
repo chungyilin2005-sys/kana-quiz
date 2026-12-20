@@ -92,6 +92,9 @@ body.in-practice #nuw-footer { display: none; }
 }
 .site-about h2 { font-size: 1rem; margin: 20px 0 6px; color: inherit; }
 .site-about p { margin: 0 0 8px; }
+.site-about h3 { font-size: .95rem; margin: 14px 0 2px; color: var(--ink, inherit); }
+.site-about ol { padding-left: 1.4em; margin: 0 0 20px; }
+.site-about li { margin-bottom: 6px; }
 
 .loading, .muted { color: var(--ink-soft); }
 

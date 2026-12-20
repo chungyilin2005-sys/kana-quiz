@@ -5,7 +5,7 @@
 // 改完檔案跑 `node tools/build-sw.mjs`，ASSETS 與 VERSION 才會更新。
 
 // ==== 以下由 tools/build-sw.mjs 產生，請勿手改 ====
-const VERSION = 'a61fe260cd';
+const VERSION = '32f0628dc6';
 const ASSETS = [
   './',
   'index.html',

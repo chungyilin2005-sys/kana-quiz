@@ -73,3 +73,8 @@
 - 測螢幕手寫可以對 canvas `dispatchEvent(new PointerEvent(...))`；本機預覽若 8000 被占用會改用別的 port，確認 server 真的有起來。
 - 測試完記得清掉 localStorage 的 `kanaQuiz:` 資料。
 - 使用者主要裝置是 Android（Chrome）；手機版 Edge 沒有語音。
+
+
+## 使用說明與常見問題（2026-12-20）
+
+頁面上的「怎麼用」和「常見問題」是寫死在 HTML 裡的文字（比照購物清單，Google 也讀得到）。改了按鈕名稱、功能或資料存放方式時，記得一起改這段說明，不然說明會和畫面對不上。
