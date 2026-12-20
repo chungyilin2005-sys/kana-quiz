@@ -7,7 +7,7 @@
 - 階段一～四全部完成並上線：<https://chungyilin2005-sys.github.io/kana-quiz/>
 - 階段四（單字閱讀、長音 normalize、統計頁、混淆專練）等使用者手機實測回饋
 - 激勵制度（SPEC 沒有，使用者另外要求）：每日目標、連續天數＋休息卡、稱號、打卡日曆、學習週報，等使用者手機實測回饋
-- PWA（使用者另外要求）：manifest、圖示、`sw.js` 離線快取，可安裝到手機主畫面；首頁有「安裝到手機」卡片（`app.js` 的 `installCard`）：收到 `beforeinstallprompt` 才顯示按鈕，iPhone 改顯示「分享 → 加入主畫面」說明，用 App 開啟或按過「不用了」（`kanaQuiz:installDismissed`）就不顯示。本機測試可自己 `dispatchEvent` 假的 `beforeinstallprompt`
+- PWA（使用者另外要求）：manifest、圖示、`sw.js` 離線快取，可安裝到手機主畫面。2026-12-20 起 `sw.js` 是「混合型」：開啟頁面先連網拿最新版、沒網路才用快取；只快取 ASSETS 裡本工具自己的檔案，其他請求（`/tools.json`、`/shared/nuw.js`、外部廣告等）不攔截。**不主動請人安裝**：首頁不放安裝卡片，`index.html` 最下方的 `.site-about` 有說明、常見問題和「加到手機主畫面」步驟，裡面的 `#installBtn` 收到 `beforeinstallprompt` 才顯示（`app.js` 的「安裝到主畫面的按鈕」區段）。不要再加回首頁卡片。
 - repo：<https://github.com/chungyilin2005-sys/kana-quiz>，部署方式為 GitHub Pages（main 分支、根目錄）
 
 ## NoUploadWeb 共用頁尾

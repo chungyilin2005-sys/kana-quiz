@@ -79,7 +79,19 @@ body.in-practice .view { padding-bottom: calc(24px + env(safe-area-inset-bottom)
   text-align: center;
 }
 body.in-practice .site-credit,
+body.in-practice .site-about,
 body.in-practice #nuw-footer { display: none; }
+
+/* 頁尾的說明、常見問題與安裝說明（寫在 index.html 裡，Google 也讀得到） */
+.site-about {
+  max-width: 560px;
+  margin: 32px auto 0;
+  padding: 0 16px;
+  font-size: .9rem;
+  color: var(--ink-soft);
+}
+.site-about h2 { font-size: 1rem; margin: 20px 0 6px; color: inherit; }
+.site-about p { margin: 0 0 8px; }
 
 .loading, .muted { color: var(--ink-soft); }
 

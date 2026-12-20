@@ -1,10 +1,11 @@
-// 離線用的 Service Worker。
-// 網站檔案在安裝時全部預先快取，之後一律先讀快取，所以沒網路也能用。
-// 更新方式：改完檔案跑 `node tools/build-sw.mjs`，VERSION 會變，
-// 手機下次開啟時背景下載新版，再下一次開啟就是新版。
+// 離線用的 Service Worker（2026-12-20 改成「混合型」）。
+// - 開啟頁面：先連網拿最新版並更新快取，沒網路才用快取，所以改版後下次打開就是新版。
+// - 本工具自己的檔案（ASSETS 清單）：先讀快取，沒有才連網。
+// - 其他請求（同網域的 /tools.json、/shared/nuw.js，以及廣告、統計等外部網址）一律不攔截、不存。
+// 改完檔案跑 `node tools/build-sw.mjs`，ASSETS 與 VERSION 才會更新。
 
 // ==== 以下由 tools/build-sw.mjs 產生，請勿手改 ====
-const VERSION = '79dc5458d8';
+const VERSION = 'a61fe260cd';
 const ASSETS = [
   './',
   'index.html',
@@ -203,18 +204,31 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.origin !== self.location.origin) return;
 
-  // 開啟頁面（含 #today 等）一律回首頁
+  // 開啟頁面（含 #today 等）：先連網拿最新版，成功就更新快取；沒網路才用快取的首頁
   if (req.mode === 'navigate') {
     event.respondWith(
-      caches.match('./', { cacheName: CACHE }).then((hit) => hit || fetch(req)),
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('./', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./', { cacheName: CACHE }).then((hit) => hit || Response.error())),
     );
     return;
   }
 
+  // 只處理本工具自己的檔案，其他同網域檔案照一般方式連網、不存快取
+  const rel = url.pathname.slice(new URL(self.registration.scope).pathname.length);
+  if (!OWN.has(rel)) return;
   event.respondWith(
     caches.match(req, { cacheName: CACHE, ignoreSearch: true }).then((hit) => hit || fetch(req)),
   );
 });
+
+const OWN = new Set(ASSETS.map((a) => (a === './' ? '' : a)));
 
 async function fontStaleWhileRevalidate(event) {
   const cache = await caches.open(FONT_CACHE);
