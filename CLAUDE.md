@@ -10,6 +10,11 @@
 - PWA（使用者另外要求）：manifest、圖示、`sw.js` 離線快取，可安裝到手機主畫面；首頁有「安裝到手機」卡片（`app.js` 的 `installCard`）：收到 `beforeinstallprompt` 才顯示按鈕，iPhone 改顯示「分享 → 加入主畫面」說明，用 App 開啟或按過「不用了」（`kanaQuiz:installDismissed`）就不顯示。本機測試可自己 `dispatchEvent` 假的 `beforeinstallprompt`
 - repo：<https://github.com/chungyilin2005-sys/kana-quiz>，部署方式為 GitHub Pages（main 分支、根目錄）
 
+## NoUploadWeb 共用頁尾
+
+- 網站現在的網址是 <https://nouploadweb.com/kana-quiz/>（帳號主站掛了自訂網域，舊的 github.io 網址會自動轉過來）。
+- `index.html` 在 `<main>` 和 `.site-credit` 之間有 `#nuw-footer` 和 `<script src="/shared/nuw.js" defer>`，會從同網域讀 `/tools.json` 畫出「你可能也會用」。這兩個檔案在 `chungyilin2005-sys.github.io` repo，不在本 repo，也不要加進 `tools/build-sw.mjs` 的預先快取（清單要每次從網路拿）。練習中（`body.in-practice`）頁尾會隱藏。
+
 ## 工作流程
 
 - PWA：改了任何網站檔案後先跑 `node tools/build-sw.mjs`（重寫 `sw.js` 的預先快取清單與版本號；新增網站檔案或資料夾要加進 `tools/build-sw.mjs` 的 `ENTRIES`）。沒跑的話邏輯測試會失敗。本機 localhost／127.0.0.1 預設不註冊 SW，網址加 `?sw` 才註冊。內建瀏覽器（Claude 預覽窗格）不支援 Service Worker，要測離線用 Edge headless＋CDP。

@@ -78,7 +78,8 @@ body.in-practice .view { padding-bottom: calc(24px + env(safe-area-inset-bottom)
   color: var(--ink-soft);
   text-align: center;
 }
-body.in-practice .site-credit { display: none; }
+body.in-practice .site-credit,
+body.in-practice #nuw-footer { display: none; }
 
 .loading, .muted { color: var(--ink-soft); }
 
